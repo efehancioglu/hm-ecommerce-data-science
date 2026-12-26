@@ -7,16 +7,15 @@
 
 ## Sonuçlar
 
-| Problem | Son model | Test sonucu | Karşılaştırma |
+| Problem | Yöntem | Test sonucu | Karşılaştırma |
 | :--- | :--- | :--- | :--- |
-| Churn tahmini | `LGBMClassifier` | ROC-AUC 0,7907 | Lojistik regresyon: 0,7890 |
-| Ürün önerisi | `LGBMRanker` | MAP@12 0,0329 | En iyi basit yöntem: 0,0251 (%30,9 artış) |
+| Churn tahmini | Lojistik Regresyon | ROC-AUC 0,7852 | Rastgele tahmin: 0,5 |
+| Ürün önerisi | Kendi geçmişi + yaş grubu popülerleri | Müşterilerin %11,18'inde en az 1 isabet | Genel popüler ürünler: %6,43 |
 
-- Churn'de karmaşık model basit modeli yalnızca kıl payı geçiyor; gücün kaynağı algoritma değil, özellikler.
-- Risk grupları gerçekte de ayrışıyor: churn oranı düşük riskte %15,9, ortada %45,8, yüksekte %76,6.
-- Risk altındaki harcamanın en büyük payı (%46,0) orta riskli grupta.
+- Random Forest ve Gradient Boosting da denendi. Fark 0,01'den küçük olduğu için açıklaması en kolay model seçildi.
+- Risk grupları gerçekte de ayrışıyor: churn oranı düşük riskte %18,0, ortada %47,9, yüksekte %76,3.
 
-Sonuçlar zamana göre ayrılmış test dönemlerinden gelir. Modeller tahmin yapar; bir kampanyanın müşteriyi geri kazandıracağını göstermez.
+Sonuçlar, modelin görmediği daha sonraki bir dönemden gelir. Model tahmin yapar; bir kampanyanın müşteriyi geri kazandıracağını göstermez.
 
 ## Defterin içeriği
 
@@ -24,13 +23,13 @@ Bütün çalışma `hm_ecommerce_analysis.ipynb` dosyasındadır.
 
 | Bölüm | Konu |
 | :--- | :--- |
-| 1 | Veri setinin hikâyesi, veri sözlüğü, bütünlük kontrolleri |
-| 2 | Parquet dönüşümü, mükerrer, eksik değer, kategori, aykırı değer |
-| 3 | Keşifçi analiz, COVID-19 etkisi, ısı haritası, t testi ve oran testi |
-| 4 | Problem tanımı, zaman bazlı bölme, özellikler |
-| 5 | Churn modelleri, değişken seçimi, risk grupları |
-| 6 | Aday üretimi, negatif örnekleme, sıralama modeli |
-| 7 | Risk grubuna göre öneriler, kampanya listesi, sınırlamalar |
+| 1 | Veri setini tanıma ve okuma |
+| 2 | Temizleme: tekrarlar, eksikler, metinler, aykırı değerler |
+| 3 | Keşifçi analiz, COVID-19 etkisi, t testi ve oran testi |
+| 4 | Churn tahmini ve risk grupları |
+| 5 | Ürün öneri kuralları |
+| 6 | Kampanya listesi |
+| 7 | Sonuç ve sınırlamalar |
 
 ## Çalıştırma
 
@@ -43,6 +42,6 @@ Bütün çalışma `hm_ecommerce_analysis.ipynb` dosyasındadır.
    pip install -r requirements.txt
    ```
 
-3. Defteri açın, sağ üstten kernel olarak bu `venv` ortamını seçin (Anaconda gibi başka bir ortamda `lightgbm` bulunmayabilir) ve **Restart & Run All** seçin.
+3. Defteri açıp **Restart & Run All** seçin.
 
-16 GB RAM'li bir bilgisayarda çalıştırıldı. Tam çalıştırma yaklaşık 30 dakika sürer. Ara dosyalar ve `kampanya_listesi.csv`, `data/processed/` klasörüne yazılır. `data/` klasörü depoya eklenmez.
+16 GB RAM'li bir bilgisayarda yaklaşık 10 dakika sürer. İlk çalıştırmada büyük CSV okunup `data/processed/satislar.parquet` olarak kaydedildiği için birkaç dakika daha ekleyin. `kampanya_listesi.csv` de aynı klasöre yazılır. `data/` klasörü depoya eklenmez.
