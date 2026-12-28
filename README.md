@@ -9,10 +9,10 @@
 
 | Problem | Yöntem | Test sonucu | Karşılaştırma |
 | :--- | :--- | :--- | :--- |
-| Churn tahmini | Lojistik Regresyon | ROC-AUC 0,7852 | Rastgele tahmin: 0,5 |
+| Churn tahmini | Lojistik Regresyon | ROC-AUC 0,7852, accuracy 0,7126 | Rastgele tahmin: ROC-AUC 0,5 |
 | Ürün önerisi | Kendi geçmişi + yaş grubu popülerleri | Müşterilerin %11,18'inde en az 1 isabet | Genel popüler ürünler: %6,43 |
 
-- Random Forest ve Gradient Boosting da denendi. Fark 0,01'den küçük olduğu için açıklaması en kolay model seçildi.
+- Random Forest ve Gradient Boosting da denendi, ayarları `GridSearchCV` ile arandı. 5 katlı çapraz doğrulamada fark 0,01'den küçük olduğu için açıklaması en kolay model seçildi.
 - Risk grupları gerçekte de ayrışıyor: churn oranı düşük riskte %18,0, ortada %47,9, yüksekte %76,3.
 
 Sonuçlar, modelin görmediği daha sonraki bir dönemden gelir. Model tahmin yapar; bir kampanyanın müşteriyi geri kazandıracağını göstermez.
@@ -25,8 +25,8 @@ Bütün çalışma `hm_ecommerce_analysis.ipynb` dosyasındadır.
 | :--- | :--- |
 | 1 | Veri setini tanıma ve okuma |
 | 2 | Temizleme: tekrarlar, eksikler, metinler, aykırı değerler |
-| 3 | Keşifçi analiz, COVID-19 etkisi, t testi ve oran testi |
-| 4 | Churn tahmini ve risk grupları |
+| 3 | Keşifçi analiz, COVID-19 etkisi, istatistiksel testler |
+| 4 | Churn tahmini, çapraz doğrulama, model ayarı ve risk grupları |
 | 5 | Ürün öneri kuralları |
 | 6 | Kampanya listesi |
 | 7 | Sonuç ve sınırlamalar |
@@ -44,4 +44,4 @@ Bütün çalışma `hm_ecommerce_analysis.ipynb` dosyasındadır.
 
 3. Defteri açıp **Restart & Run All** seçin.
 
-16 GB RAM'li bir bilgisayarda yaklaşık 10 dakika sürer. İlk çalıştırmada büyük CSV okunup `data/processed/satislar.parquet` olarak kaydedildiği için birkaç dakika daha ekleyin. `kampanya_listesi.csv` de aynı klasöre yazılır. `data/` klasörü depoya eklenmez.
+16 GB RAM'li bir bilgisayarda yaklaşık 6-12 dakika sürer. İlk çalıştırmada büyük CSV okunup `data/processed/satislar.parquet` olarak kaydedildiği için birkaç dakika daha ekleyin. `kampanya_listesi.csv` de aynı klasöre yazılır. `data/` klasörü depoya eklenmez.
